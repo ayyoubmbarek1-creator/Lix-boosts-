@@ -12,7 +12,7 @@ export default async (request) => {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (request.method !== "POST") return json(405, { error: "Méthode non autorisée." });
 
-  const key = Netlify.env.get("ZEFAME_API_KEY");
+  const key = process.env.ZEFAME_API_KEY;
   if (!key) return json(503, { error: "Clé API absente. Ajoute ZEFAME_API_KEY dans les variables d'environnement Netlify." });
 
   let input;
