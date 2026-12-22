@@ -26,7 +26,7 @@ button,input,select{font:inherit}button{cursor:pointer}.layout{display:flex;min-
 <section class="section" id="orders"><h2>Mes commandes</h2><p class="desc">Suivi des commandes enregistrées sur cet appareil.</p><div class="card tablewrap"><table class="table"><thead><tr><th>ID</th><th>Service</th><th>Quantité</th><th>Statut</th><th>Action</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
 </main></div>
 <script>
-const API='api.php';let services=[],selected=null;let orders=JSON.parse(localStorage.getItem('lixboost_orders')||'[]');
+const API='/.netlify/functions/api';let services=[],selected=null;let orders=JSON.parse(localStorage.getItem('lixboost_orders')||'[]');
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>{let n=Number(v);return Number.isFinite(n)?n.toFixed(2)+' €':(v??'—')};
