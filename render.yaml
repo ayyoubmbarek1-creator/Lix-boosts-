@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: lixboost
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: ZEFAME_API_KEY
+        sync: false
