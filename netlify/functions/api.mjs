@@ -1,3 +1,4 @@
+// LIXBOOST Netlify function — production redeploy trigger
 export default async (request) => {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
